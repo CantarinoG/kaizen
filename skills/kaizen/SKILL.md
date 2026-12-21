@@ -25,8 +25,10 @@ asked for more, use 16 and say so). Any other words are the focus, such as
   while read -r ref; do git show "$ref:./.kaizen/ledger.md" 2>/dev/null; done
   ```
 
-  Combine all of them for filtering. Where they disagree about an idea, the
-  current file wins.
+  Combine all of them for filtering. Where they disagree about an idea,
+  `implemented` or `rejected` from any file beats `deferred` or `failed`,
+  because the latter are older, undecided states. For any other disagreement,
+  the current file wins.
 - Find the user's git workflow in their instructions (CLAUDE.md, AGENTS.md,
   CONTRIBUTING, or what they said in this session).
 - If the project is a git repository with uncommitted changes, ask the user how
@@ -102,7 +104,8 @@ needed, and commit it as the git rules above say. Save it even if nothing was
 accepted.
 
 Also copy in any `rejected` lines found only on other branches, so they survive
-if those branches are deleted. Do not copy their other lines: that work may
+if those branches are deleted. If the current file has that idea as deferred or
+failed, move its line to Rejected. Do not copy their other lines: that work may
 never be merged.
 
 ```markdown
