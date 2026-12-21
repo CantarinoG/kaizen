@@ -16,16 +16,28 @@ asked for more, use 16 and say so). Any other words are the focus, such as
 ## 1. Prepare
 
 - Read `.kaizen/ledger.md` at the project root, if it exists.
+- In a git repository, also read the ledger on every branch not yet merged into
+  the current one, or decisions from earlier runs are missed. From the project
+  root:
+
+  ```bash
+  git for-each-ref --no-merged HEAD --format='%(refname)' refs/heads refs/remotes |
+  while read -r ref; do git show "$ref:./.kaizen/ledger.md" 2>/dev/null; done
+  ```
+
+  Combine all of them for filtering. Where they disagree about an idea, the
+  current file wins.
 - Find the user's git workflow in their instructions (CLAUDE.md, AGENTS.md,
   CONTRIBUTING, or what they said in this session).
 - If the project is a git repository with uncommitted changes, ask the user how
-  to handle them before going further. Never mix their work into yours.
+  to handle them before going further. Never mix their work into yours. Changes
+  to `.kaizen/ledger.md` alone are expected: keep them and carry on.
 
 ## 2. Analyze with a clean context
 
 Start a **new** `general-purpose` agent (never a fork: it must not inherit this
 conversation). Give it the text of [analyst.md](analyst.md) with these filled in:
-project root, N, focus, and the full ledger contents.
+project root, N, focus, and the combined ledger contents.
 
 Do not add your own opinions about the project to its prompt.
 
@@ -77,14 +89,21 @@ Otherwise, in a git repository:
   failed item can be undone without losing earlier ones.
 - When all items are done, make a single commit listing them, including the
   ledger. Do not push, open a PR or merge.
+- If nothing was implemented, commit nothing: create no branch (or delete the
+  empty one and return to the starting branch) and leave the ledger uncommitted
+  in the working tree. Never commit on the branch you started from.
 
 Outside a git repository, just edit the files. Do not run `git init`.
 
 ## 5. Record
 
 Write every suggestion from this run to `.kaizen/ledger.md`, creating it if
-needed, and commit it along with the changes. Save it even if nothing was
+needed, and commit it as the git rules above say. Save it even if nothing was
 accepted.
+
+Also copy in any `rejected` lines found only on other branches, so they survive
+if those branches are deleted. Do not copy their other lines: that work may
+never be merged.
 
 ```markdown
 # Kaizen ledger

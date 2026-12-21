@@ -23,9 +23,11 @@ ln -s "$PWD/kaizen/skills/kaizen" ~/.claude/skills/kaizen
    deferred and may come back.
 3. Accepted items are implemented immediately and checked.
 4. Decisions are saved in `.kaizen/ledger.md` in your project. Commit it so
-   ideas are not repeated.
+   ideas are not repeated. Ledgers on unmerged branches are read too.
 
 Git follows your own workflow if your instructions define one. Otherwise each
-run gets a `kaizen/YYYY-MM-DD` branch with a single local commit.
+run gets a `kaizen/YYYY-MM-DD` branch with a single local commit. A run that
+implements nothing only updates the ledger, without committing.
 
-To reconsider a rejected idea, delete its line from the ledger.
+To reconsider a rejected idea, delete its line from the ledger, including on any
+unmerged branch.
